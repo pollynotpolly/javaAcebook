@@ -51,7 +51,6 @@ public class PostsController {
     }
 
 
-
     @DeleteMapping("/posts")
     public RedirectView deletePosts(){
         repository.deleteAll();

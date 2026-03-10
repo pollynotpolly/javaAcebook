@@ -8,7 +8,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -52,24 +55,27 @@ public class UpdatePostTest {
         String postContent = driver.findElement(By.xpath("//*[contains(text(), 'My test post')]")).getText();
         assertTrue(postContent.contains("My test post"));
 
-        // Update a post
+        driver.findElement(By.linkText("Update Post")).click();
+
+        // wait
+        new WebDriverWait(driver, Duration.ofSeconds(5))
+                .until(ExpectedConditions.presenceOfElementLocated(By.name("title")));
+
+        // edit page - fill form
         WebElement titleField = driver.findElement(By.name("title"));
         WebElement contentField = driver.findElement(By.name("content"));
-
         titleField.clear();
-        titleField.sendKeys("TestTitle");
-
+        titleField.sendKeys("Test Title");
         contentField.clear();
         contentField.sendKeys("My test post is better than before");
-
-        driver.findElement(By.cssSelector("input[value='Submit']")).click();
+        driver.findElement(By.cssSelector("input[value='Update Post']")).click();
 
         // Re-query the page after reload
         String updatedTitle = driver
-                .findElement(By.xpath("//*[contains(text(), 'Test Title')]"))
+                .findElement(By.xpath("//*[contains(text(), 'Test Title')]"))  // ← Changed
                 .getText();
         String updatedContent = driver
-                .findElement(By.xpath("//*[contains(text(), 'My test post is better than before')]"))
+                .findElement(By.xpath("//*[contains(text(), 'My test post is better than before')]"))  // ← Changed
                 .getText();
 
         assertTrue(updatedTitle.contains("Test Title"));
