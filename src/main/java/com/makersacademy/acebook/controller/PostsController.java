@@ -12,6 +12,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
 
+import java.util.List;
 import java.util.Optional;
 
 @Controller
@@ -51,16 +52,15 @@ public class PostsController {
         return new RedirectView("/posts");
     }
 
-    @PostMapping("/posts/delete")
-    public RedirectView deletePost(@RequestParam Long id) {
-        repository.deleteById(id);
+    //@PostMapping("/posts/delete")
+    //public RedirectView deletePost(@RequestParam Long id) {
+        //repository.deleteById(id)};
       
     @PostMapping("/posts/{id}")
     public RedirectView updatePost(@PathVariable Long id, @ModelAttribute Post post) {
         Post existing = repository.findById(id)
                  .orElseThrow(() -> new IllegalArgumentException("Post not found: " + id));
 
-        existing.setTitle(post.getTitle());
         existing.setContent(post.getContent());
 
         repository.save(existing);

@@ -46,12 +46,10 @@ public class UpdatePostTest {
         driver.findElement(By.name("action")).click();
 
         // Create a post
-        driver.findElement(By.name("title")).sendKeys("Test Title");
         driver.findElement(By.name("content")).sendKeys("My test post");
         driver.findElement(By.cssSelector("input[value='Submit']")).click();
 
         // Verify post is visible
-        String postTitle = driver.findElement(By.xpath("//*[contains(text(), 'Test Title')]")).getText();
         String postContent = driver.findElement(By.xpath("//*[contains(text(), 'My test post')]")).getText();
         assertTrue(postContent.contains("My test post"));
 
@@ -59,26 +57,19 @@ public class UpdatePostTest {
 
         // wait
         new WebDriverWait(driver, Duration.ofSeconds(5))
-                .until(ExpectedConditions.presenceOfElementLocated(By.name("title")));
+                .until(ExpectedConditions.presenceOfElementLocated(By.name("content")));
 
         // edit page - fill form
-        WebElement titleField = driver.findElement(By.name("title"));
         WebElement contentField = driver.findElement(By.name("content"));
-        titleField.clear();
-        titleField.sendKeys("Test Title");
         contentField.clear();
         contentField.sendKeys("My test post is better than before");
         driver.findElement(By.cssSelector("input[value='Update Post']")).click();
 
         // Re-query the page after reload
-        String updatedTitle = driver
-                .findElement(By.xpath("//*[contains(text(), 'Test Title')]"))  // ← Changed
-                .getText();
         String updatedContent = driver
                 .findElement(By.xpath("//*[contains(text(), 'My test post is better than before')]"))  // ← Changed
                 .getText();
 
-        assertTrue(updatedTitle.contains("Test Title"));
         assertTrue(updatedContent.contains("My test post is better than before"));
     }
 
