@@ -15,6 +15,10 @@ public class Post {
     private String title;
     private String content;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
     public Post() {}
 
     public Post(String title, String content) {
