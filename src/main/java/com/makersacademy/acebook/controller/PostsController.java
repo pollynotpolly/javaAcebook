@@ -1,14 +1,18 @@
 package com.makersacademy.acebook.controller;
 
 import com.makersacademy.acebook.model.Post;
+import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.PostRepository;
+import com.makersacademy.acebook.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
 
-import java.util.List;
+import java.util.Optional;
 
 @Controller
 public class PostsController {
@@ -16,16 +20,33 @@ public class PostsController {
     @Autowired
     PostRepository repository;
 
+    @Autowired
+    UserRepository userRepository;
+
     @GetMapping("/posts")
     public String index(Model model) {
-        Iterable<Post> posts = repository.findAll();
+        //Iterable<Post> posts = repository.findAll();
+        List<Post> posts = repository.findAllByOrderByCreatedAtDesc();
+
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
         return "posts/index";
     }
 
+    @GetMapping("/posts/{id}/edit")
+    public String editPost(@PathVariable Long id, Model model) {
+        Post post = repository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Post not found"));
+        model.addAttribute("post", post);
+        return "posts/edit";
+    }
+
     @PostMapping("/posts")
-    public RedirectView create(@ModelAttribute Post post) {
+    public RedirectView create(@ModelAttribute Post post, @AuthenticationPrincipal OidcUser principal) {
+        System.out.println("Principal email: " + principal.getEmail());
+        User user = userRepository.findByUsername(principal.getEmail());
+        System.out.println("Found user: " + user);
+        post.setUser(user);
         repository.save(post);
         return new RedirectView("/posts");
     }
@@ -33,6 +54,23 @@ public class PostsController {
     @PostMapping("/posts/delete")
     public RedirectView deletePost(@RequestParam Long id) {
         repository.deleteById(id);
+      
+    @PostMapping("/posts/{id}")
+    public RedirectView updatePost(@PathVariable Long id, @ModelAttribute Post post) {
+        Post existing = repository.findById(id)
+                 .orElseThrow(() -> new IllegalArgumentException("Post not found: " + id));
+
+        existing.setTitle(post.getTitle());
+        existing.setContent(post.getContent());
+
+        repository.save(existing);
+        return new RedirectView("/posts");
+    }
+
+
+    @DeleteMapping("/posts")
+    public RedirectView deletePosts(){
+        repository.deleteAll();
         return new RedirectView("/posts");
     }
 }

@@ -15,6 +15,7 @@
     </div>
 
     <form action="#" th:action="@{/posts}" th:object="${post}" method="post">
+        <p>Title: <input type="text" th:field="*{title}"/></p>
         <p>Content: <input type="text" th:field="*{content}" /></p>
         <p><input type="submit" value="Submit" /> <input type="reset" value="Reset" /></p>
     </form>
@@ -29,6 +30,22 @@
             </form>
         </li>
     </ul>
+        <li th:each="post: ${posts}">
+            <span th:text="${post.content}"></span>
+            <span th:text="${post.user != null ? ' - posted by ' + post.user.getUsername() : ''}"></span>
+    <ul th:each="post: ${posts}">
+        <li>
+            <strong th:text="${post.title}"></strong>:
+            <span th:text="${post.content}"></span>
+            <a th:href="@{/posts/{id}/edit(id=${post.id})}">Update Post</a>
+        </li>
+    </ul>
+
+
+    <form th:action="@{/posts}" method="post">
+        <input type="hidden" name="_method" value="delete"/>
+        <input type="submit" value="Delete All Posts"/>
+    </form>
 
     </body>
 </html>
