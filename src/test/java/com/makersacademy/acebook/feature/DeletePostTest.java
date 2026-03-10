@@ -6,10 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
-
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -31,7 +28,7 @@ public class DeletePostTest {
     }
 
     @Test
-    public void userCanLoginSeeAPostAndDeleteIt() {
+    public void userCanLoginSeeAPostAndDeleteIt() throws InterruptedException {
         String email = faker.name().username() + "@email.com";
         String password = "P@55qw0rd";
 
@@ -41,23 +38,28 @@ public class DeletePostTest {
         driver.findElement(By.name("email")).sendKeys(email);
         driver.findElement(By.name("password")).sendKeys(password);
         driver.findElement(By.name("action")).click();
+        Thread.sleep(1000);
 
         // Create a post
-        driver.findElement(By.name("content")).sendKeys("My test post");
+        String firstPost = "First test post " + System.currentTimeMillis();
+
+        driver.findElement(By.name("content")).sendKeys(firstPost);
         driver.findElement(By.cssSelector("input[value='Submit']")).click();
 
+        Thread.sleep(1000);
+        System.out.println(driver.getCurrentUrl());
+        System.out.println(driver.getPageSource());
+
         // Verify post is visible
-        String postContent = driver.findElement(By.xpath("//*[contains(text(), 'My test post')]")).getText();
-        assertTrue(postContent.contains("My test post"));
+        assertTrue(driver.getPageSource().contains(firstPost));
 
-        // Delete all posts
-        driver.findElement(By.cssSelector("input[value='Delete All Posts']")).click();
+        // Delete the post
+        driver.findElement(By.cssSelector("input[value='Delete']")).click();
 
-        // Re-query the page after reload
-        List<WebElement> posts = driver.findElements(By.xpath("//*[contains(text(), 'My test post')]"));
-        assertTrue(posts.isEmpty());
+        Thread.sleep(1000);
+
+        // Verify post was deleted
+        assertFalse(driver.getPageSource().contains(firstPost));
     }
 
 }
-
-

@@ -30,9 +30,9 @@ public class PostsController {
         return new RedirectView("/posts");
     }
 
-    @DeleteMapping("/posts")
-    public RedirectView deletePosts(){
-        repository.deleteAll();
+    @PostMapping("/posts/delete")
+    public RedirectView deletePost(@RequestParam Long id) {
+        repository.deleteById(id);
         return new RedirectView("/posts");
     }
 }
