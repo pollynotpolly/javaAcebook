@@ -27,7 +27,7 @@ public class SignUpTest {
     }
 
     @Test
-    public void successfulSignUpAlsoLogsInUser() {
+    public void successfulSignUpAlsoLogsInUser() throws InterruptedException {
         String email = faker.name().username() + "@email.com";
 
         driver.get("http://localhost:8080/");
@@ -35,6 +35,7 @@ public class SignUpTest {
         driver.findElement(By.name("email")).sendKeys(email);
         driver.findElement(By.name("password")).sendKeys("P@55qw0rd");
         driver.findElement(By.name("action")).click();
+        Thread.sleep(1000);
 
         String greetingText = driver.findElement(By.id("greeting")).getText();
         assertEquals("Signed in as " + email, greetingText);

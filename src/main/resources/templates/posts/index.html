@@ -21,6 +21,15 @@
     </form>
 
     <ul>
+        <li th:each="post : ${posts}">
+            <p th:text="${post.content}"></p>
+
+            <form th:action="@{/posts/delete}" method="post">
+                <input type="hidden" name="id" th:value="${post.id}"/>
+                <input type="submit" value="Delete"/>
+            </form>
+        </li>
+    </ul>
         <li th:each="post: ${posts}">
             <span th:text="${post.content}"></span>
             <span th:text="${post.user != null ? ' - posted by ' + post.user.getUsername() : ''}"></span>

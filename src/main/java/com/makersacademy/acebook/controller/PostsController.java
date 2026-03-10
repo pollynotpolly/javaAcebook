@@ -51,6 +51,10 @@ public class PostsController {
         return new RedirectView("/posts");
     }
 
+    @PostMapping("/posts/delete")
+    public RedirectView deletePost(@RequestParam Long id) {
+        repository.deleteById(id);
+      
     @PostMapping("/posts/{id}")
     public RedirectView updatePost(@PathVariable Long id, @ModelAttribute Post post) {
         Post existing = repository.findById(id)
