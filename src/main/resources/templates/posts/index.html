@@ -23,5 +23,10 @@
         <li th:text="${post.content}" />
     </ul>
 
+    <form th:action="@{/posts}" method="post">
+        <input type="hidden" name="_method" value="delete"/>
+        <input type="submit" value="Delete All Posts"/>
+    </form>
+
     </body>
 </html>

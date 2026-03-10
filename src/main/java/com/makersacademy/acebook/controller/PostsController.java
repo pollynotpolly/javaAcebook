@@ -29,4 +29,10 @@ public class PostsController {
         repository.save(post);
         return new RedirectView("/posts");
     }
+
+    @DeleteMapping("/posts")
+    public RedirectView deletePosts(){
+        repository.deleteAll();
+        return new RedirectView("/posts");
+    }
 }
