@@ -21,8 +21,18 @@
     </form>
 
     <ul th:each="post: ${posts}">
-        <li th:text="${post.content}" />
+        <li class="post-item">
+            <strong th:text="${post.title}"></strong>:
+            <span th:text="${post.content}"></span>
+
+            <form th:action="@{/posts/{id}(id=${post.id})}" method="post" class="edit-form">
+                <input type="text" name="title" th:value="${post.title}" class="edit-title" />
+                <input type="text" name="content" th:value="${post.content}" class="edit-content" />
+                <input type="submit" value="Update" class="update-button" />
+            </form>
+        </li>
     </ul>
+
 
     <form th:action="@{/posts}" method="post">
         <input type="hidden" name="_method" value="delete"/>
