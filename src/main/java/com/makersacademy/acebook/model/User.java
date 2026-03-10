@@ -2,6 +2,9 @@ package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.ToString;
+
+import java.util.List;
 
 import static java.lang.Boolean.TRUE;
 
@@ -14,6 +17,10 @@ public class User {
     private Long id;
     private String username;
     private boolean enabled;
+
+    @OneToMany(mappedBy = "user")
+    @ToString.Exclude
+    private List<Post> posts;
 
     public User() {
         this.enabled = TRUE;

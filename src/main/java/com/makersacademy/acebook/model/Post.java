@@ -3,11 +3,15 @@ package com.makersacademy.acebook.model;
 import jakarta.persistence.*;
 
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Data
 @Entity
+@Getter
+@Setter
 @Table(name = "POSTS")
 public class Post {
 
@@ -24,6 +28,15 @@ public class Post {
     protected void onCreate() {
         createdAt = LocalDateTime.now();
     }
+
+    @Override
+    public String toString() {
+        return "Post{id=" + id + ", content='" + content + "'}";
+    }
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
     public Post() {}
 
