@@ -2,6 +2,7 @@ package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.ToString;
 
 import java.util.List;
 
@@ -18,6 +19,7 @@ public class User {
     private boolean enabled;
 
     @OneToMany(mappedBy = "user")
+    @ToString.Exclude
     private List<Post> posts;
 
     public User() {

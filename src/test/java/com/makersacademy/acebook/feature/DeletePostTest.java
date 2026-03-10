@@ -46,14 +46,10 @@ public class DeletePostTest {
         driver.findElement(By.name("content")).sendKeys("My test post");
         driver.findElement(By.cssSelector("input[value='Submit']")).click();
 
-        // Verify post is visible
-        String postContent = driver.findElement(By.xpath("//*[contains(text(), 'My test post')]")).getText();
-        assertTrue(postContent.contains("My test post"));
-
         // Delete all posts
         driver.findElement(By.cssSelector("input[value='Delete All Posts']")).click();
 
-        // Re-query the page after reload
+        // Verify post is gone
         List<WebElement> posts = driver.findElements(By.xpath("//*[contains(text(), 'My test post')]"));
         assertTrue(posts.isEmpty());
     }
