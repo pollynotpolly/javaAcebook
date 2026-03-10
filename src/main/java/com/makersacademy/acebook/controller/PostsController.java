@@ -11,8 +11,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
+import java.util.List;
 
-import java.util.Optional;
+
 
 @Controller
 public class PostsController {
@@ -54,6 +55,8 @@ public class PostsController {
     @PostMapping("/posts/delete")
     public RedirectView deletePost(@RequestParam Long id) {
         repository.deleteById(id);
+        return new RedirectView("/posts");
+    }
       
     @PostMapping("/posts/{id}")
     public RedirectView updatePost(@PathVariable Long id, @ModelAttribute Post post) {
@@ -67,10 +70,4 @@ public class PostsController {
         return new RedirectView("/posts");
     }
 
-
-    @DeleteMapping("/posts")
-    public RedirectView deletePosts(){
-        repository.deleteAll();
-        return new RedirectView("/posts");
-    }
 }
