@@ -47,8 +47,6 @@ public class DeletePostTest {
         driver.findElement(By.cssSelector("input[value='Submit']")).click();
 
         Thread.sleep(1000);
-        System.out.println(driver.getCurrentUrl());
-        System.out.println(driver.getPageSource());
 
         // Verify post is visible
         assertTrue(driver.getPageSource().contains(firstPost));
