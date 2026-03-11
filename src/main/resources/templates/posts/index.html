@@ -9,57 +9,102 @@
 <body>
 <nav th:replace="~{fragments/navbar :: navbar}"></nav>
 
-<div class="container mt-5"> <!--mt-5 margin top -->
+<div class="container mt-5">
     <h1 class="display-3 text-center mb-5 text-emerald">Posts</h1>
 
     <!-- User greeting -->
-    <div sec:authorize="isAuthenticated()" id="greeting" class="mb-4">
+    <div sec:authorize="isAuthenticated()" id="greeting" class="mb-4 text-center">
         Signed in as <span sec:authentication="principal.attributes['email']"></span>
     </div>
 
-    <!-- CENTERED POST FORM -->
-    <div class="row justify-content-center mb-5"> <!-- mt-5 margin bottom -->
+    <!-- NEW POST FORM -->
+    <div class="row justify-content-center mb-5">
         <div class="col-lg-8 col-md-10">
-            <div class="card p-4">
-                <form action="#" th:action="@{/posts}" th:object="${post}" method="post">
-                    <div class="mb-3">
-                        <label class="form-label fs-4 text-emerald">What's on your mind?</label>
+            <div class="card p-4 shadow-sm">
+                <form th:action="@{/posts}" th:object="${post}" method="post">
+                    <div class="mb-4">
+                        <label class="form-label fs-4 text-emerald mb-3 d-block">What's on your mind?</label>
                         <input type="text" class="form-control form-control-lg" th:field="*{content}" />
                     </div>
                     <div class="d-flex gap-2">
                         <input type="submit" value="Post" class="btn btn-primary btn-lg flex-fill" />
-                        <input type="reset" value="Clear" class="btn btn-secondary" />
+                        <input type="reset" value="Clear" class="btn btn-secondary btn-lg" />
                     </div>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- CENTERED POST CARDS -->
-    <div class="row g-4 justify-content-center" th:each="post : ${posts}">
+    <!-- POSTS  -->
+    <div th:each="post : ${posts}" class="row justify-content-center mb-4">
         <div class="col-lg-8 col-md-10 col-sm-12">
-            <div class="card h-100">
+            <div class="card h-100 shadow-sm border-emerald">
                 <div class="card-body p-4">
-                    <p class="mb-3 text-emerald fs-5" th:text="${post.content}"></p>
-                    <small class="text-muted d-block mb-3"
-                           th:text="${post.user != null ? ' - posted by ' + post.user.getUsername() : ''}"></small>
+                    <!-- Post content -->
+                    <p class="mb-3 fs-5 text-emerald lh-lg" th:text="${post.content}">Post content</p>
 
-                    <div class="d-flex gap-2">
-                        <button type="button" class="btn btn-sm btn-secondary"
-                                data-bs-toggle="modal"
-                                th:data-bs-target="'#editModal' + ${post.id}">
-                            Update
-                        </button>
-                        <form th:action="@{/posts/delete}" method="post" style="display:inline">
-                            <input type="hidden" name="id" th:value="${post.id}"/>
-                            <input type="submit" value="Delete" class="btn btn-sm btn-danger"/>
+                    <!-- Username -->
+                    <small class="text-muted d-block mb-3"
+                           th:text="${post.user != null ? ' - posted by ' + #strings.substringBefore(post.user.getUsername(), '@') : ''}">
+                    </small>
+
+                    <!-- Action buttons -->
+                    <div class="d-flex gap-2 align-items-center flex-wrap">
+                        <!-- Update (only for own posts) -->
+                        <th:block th:if="${post.user != null and post.user.username == #authentication.principal.attributes['email']}">
+                            <button type="button" class="btn btn-sm btn-secondary"
+                                    data-bs-toggle="modal"
+                                    th:attr="data-bs-target='#' + 'editModal' + ${post.id}">
+                                Update
+                            </button>
+                        </th:block>
+
+                        <!-- Delete (only for own posts) -->
+                        <th:block th:if="${post.user != null and post.user.username == #authentication.principal.attributes['email']}">
+                            <form th:action="@{/posts/delete}" method="post" style="display:inline">
+                                <input type="hidden" name="id" th:value="${post.id}"/>
+                                <input type="submit" value="Delete" class="btn btn-sm btn-danger"/>
+                            </form>
+                        </th:block>
+
+                        <!-- Like button -->
+                        <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-sm p-0">
+                                <img src="/images/emerald.png" alt="Like" width="24" height="24">
+                            </button>
                         </form>
+                        <span class="text-muted small" th:text="${post.likes} + ' likes'">0 likes</span>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<th:block th:each="post : ${posts}">
+    <div class="modal fade" th:id="'editModal' + ${post.id}" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-emerald">Edit Post</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form th:action="@{/posts/{id}(id=${post.id})}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Content</label>
+                            <input type="text" class="form-control" name="content" th:value="${post.content}"/>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Update Post</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
 
 <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
 </body>
