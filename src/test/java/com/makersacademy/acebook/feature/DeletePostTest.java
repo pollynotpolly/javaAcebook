@@ -40,6 +40,12 @@ public class DeletePostTest {
         driver.findElement(By.name("action")).click();
         Thread.sleep(1000);
 
+        System.out.println("Current URL: " + driver.getCurrentUrl());
+        System.out.println("Page source: " + driver.getPageSource());
+
+        driver.get("http://localhost:8080/posts");
+        Thread.sleep(1000);
+
         // Create a post
         String firstPost = "First test post " + System.currentTimeMillis();
 
@@ -59,5 +65,4 @@ public class DeletePostTest {
         // Verify post was deleted
         assertFalse(driver.getPageSource().contains(firstPost));
     }
-
 }
