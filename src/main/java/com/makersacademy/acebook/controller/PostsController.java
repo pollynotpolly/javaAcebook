@@ -1,5 +1,6 @@
 package com.makersacademy.acebook.controller;
 
+import com.makersacademy.acebook.model.Comment;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.PostRepository;
@@ -31,6 +32,7 @@ public class PostsController {
 
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
+        model.addAttribute("newComment", new Comment()); //creating empty comment
         return "posts/index";
     }
 
