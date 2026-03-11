@@ -7,6 +7,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @Entity
@@ -46,5 +48,8 @@ public class Post {
         this.content = content;
 
     }
+
+    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL) // comments are deleted if posts deleted
+    private List<Comment> comments = new ArrayList<>();
 
 }

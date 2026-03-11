@@ -96,6 +96,15 @@
                             </button>
                         </form>
                         <span class="text-muted small" th:text="${post.likes} + ' likes'">0 likes</span>
+                        <form th:action="@{/posts/{id}/comments(id=${post.id})}"
+                              th:object="${newComment}" method="post">
+                            <input type="text" th:field="*{content}" placeholder="Leave a gem...."/>
+                            <button type="submit" class="btn btn-sm btn-success">Comment</button>
+                        </form>
+
+                        <ul>
+                            <li th:each="comment : ${post.comments}" th:text="${comment.content}"></li>
+                        </ul>
                     </div>
                 </div>
             </div>
