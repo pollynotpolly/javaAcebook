@@ -10,9 +10,12 @@ import org.springframework.web.servlet.view.RedirectView;
 
 @Controller
 public class HomeController {
-	@RequestMapping(value = "/")
-	public RedirectView index() {
-		return new RedirectView("/");
+
+	@GetMapping("/")
+	public ModelAndView welcomeView(){
+		ModelAndView modelAndView = new ModelAndView("welcome");
+
+		return modelAndView;
 	}
 
 	@GetMapping("/home")
