@@ -1,26 +1,38 @@
-
 :root {
-
-  --dark-emerald: #1E5631;     /* Main brand/nav */
+  --dark-emerald: #1E5631;     /* Navbar/text */
   --vivid-lime: #A4DE02;       /* Accents */
-  --lima: #76BA1B;             /* Secondary actions */
-  --elegant-green: #4C9A2A;    /* Buttons, primary actions */
-  --eden: #ACDF87;             /* Light backgrounds, highlights */
-  --eco-green: #68BB59;        /* Success states */
+  --lima: #76BA1B;             /* Secondary */
+  --elegant-green: #4C9A2A;    /* Buttons */
+  --eden: #ACDF87;             /* Highlights */
+  --eco-green: #68BB59;        /* DARKER GREEN - primary bg */
 
-  /* Text & backgrounds */
   --text-dark: #1E5631;
   --text-light: #FFFFFF;
   --text-muted: #666666;
-  --bg-primary: #F8F9FA;
-  --bg-secondary: #FFFFFF;
+  --bg-primary: #1E5631;   /* Darker green */
+  --bg-secondary: #FFFFFF;          /* Cards - white */
 }
+
 
 /* 2. BODY */
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-dark);
+  background: linear-gradient(135deg, var(--bg-primary) 0%, #5aa350 100%);
+  min-height: 100vh;
   font-family: system-ui, -apple-system, sans-serif;
+}
+
+.content-container {
+  background-color: var(--bg-primary) !important;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(30, 86, 49, 0.3);
+  padding: 3rem;
+  margin: 2rem auto;
+}
+
+.content-wrapper {
+  background: linear-gradient(135deg, var(--bg-primary) 0%, #5aa350 100%);
+  min-height: 100vh;
+  padding: 80px 0 40px;
 }
 
 /* 3. NAVBAR */
@@ -45,16 +57,18 @@ body {
 }
 
 /* 4. BUTTONS - Override Bootstrap */
-.btn-primary {
-  background-color: var(--elegant-green);
-  border-color: var(--elegant-green);
-  color: var(--text-light);
+.btn-primary,
+input[type="submit"].btn-primary {
+  background-color: var(--elegant-green) !important;
+  border-color: var(--elegant-green) !important;
+  color: var(--text-light) !important;
+}
+.btn-primary:hover,
+input[type="submit"].btn-primary:hover {
+  background-color: var(--lima) !important;
+  border-color: var(--lima) !important;
 }
 
-.btn-primary:hover {
-  background-color: var(--lima);
-  border-color: var(--lima);
-}
 
 .btn-secondary {
   background-color: var(--eco-green);
@@ -75,10 +89,9 @@ body {
 
 /* 6. CARDS */
 .card {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--eden);
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(30, 86, 49, 0.1);
+  background-color: var(--bg-secondary) !important; /* White */
+  border: 2px solid var(--eden);
+  box-shadow: 0 4px 15px rgba(76, 154, 42, 0.1);
 }
 
 /* 7. POSTS */

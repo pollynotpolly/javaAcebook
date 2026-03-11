@@ -9,11 +9,11 @@
 <body>
 <nav th:replace="~{fragments/navbar :: navbar}"></nav>
 
-<div class="container mt-5">
-    <h1 class="display-3 text-center mb-5 text-emerald">Posts</h1>
+<div class="container content-container mt-5">
+    <h1 class="display-3 text-center mb-5 text-light">Posts</h1>
 
     <!-- User greeting -->
-    <div sec:authorize="isAuthenticated()" id="greeting" class="mb-4 text-center">
+    <div sec:authorize="isAuthenticated()" id="greeting" class="mb-4 text-center text-light">
         Signed in as <span sec:authentication="principal.attributes['email']"></span>
     </div>
 
@@ -107,7 +107,9 @@
 </th:block>
 
 <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
 </body>
+
 </html>
 
 
