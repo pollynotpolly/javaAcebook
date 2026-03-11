@@ -5,9 +5,10 @@
     <meta charset="UTF-8"/>
     <title>Acebook</title>
     <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
 </head>
 <body>
-
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
 <h1>Posts</h1>
 
 <div sec:authorize="isAuthenticated()" id="greeting">
