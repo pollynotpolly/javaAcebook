@@ -21,6 +21,9 @@ public class Post {
     private String title;
     private String content;
 
+    @Column (name = "likes")
+    private int likes = 0;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
