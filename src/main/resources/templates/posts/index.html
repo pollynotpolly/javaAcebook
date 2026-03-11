@@ -9,8 +9,7 @@
 <body>
 <nav th:replace="~{fragments/navbar :: navbar}"></nav>
 
-<div class="container mt-5">
-    <!-- Page header -->
+<div class="container mt-5"> <!--mt-5 margin top -->
     <h1 class="display-3 text-center mb-5 text-emerald">Posts</h1>
 
     <!-- User greeting -->
@@ -19,7 +18,7 @@
     </div>
 
     <!-- CENTERED POST FORM -->
-    <div class="row justify-content-center mb-5">
+    <div class="row justify-content-center mb-5"> <!-- mt-5 margin bottom -->
         <div class="col-lg-8 col-md-10">
             <div class="card p-4">
                 <form action="#" th:action="@{/posts}" th:object="${post}" method="post">
