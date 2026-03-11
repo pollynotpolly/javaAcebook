@@ -114,3 +114,26 @@ body {
 .bg-elegant { background-color: var(--elegant-green) !important; }
 .bg-eden { background-color: var(--eden) !important; }
 
+/* MODAL BUTTONS */
+.modal .btn-primary {
+  background-color: var(--elegant-green) !important;
+  border-color: var(--elegant-green) !important;
+}
+
+.modal .btn-primary:hover {
+  background-color: var(--lima) !important;
+  border-color: var(--lima) !important;
+}
+
+.modal .btn-secondary {
+  background-color: var(--eco-green) !important;
+  border-color: var(--eco-green) !important;
+}
+
+/* DELETE BUTTON */
+.btn-danger {
+  background-color: #dc3545 !important;
+  border-color: #dc3545 !important;
+}
+
+
