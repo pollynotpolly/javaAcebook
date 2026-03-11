@@ -70,4 +70,14 @@ public class PostsController {
         return new RedirectView("/posts");
     }
 
+    @PostMapping("/posts/{id}/like")
+    public RedirectView likePost(@PathVariable Long id) {
+        Post post = repository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Post not found: " + id));
+
+        post.setLikes(post.getLikes() + 1);
+
+        repository.save(post);
+        return new RedirectView("/posts");
+    }
 }
