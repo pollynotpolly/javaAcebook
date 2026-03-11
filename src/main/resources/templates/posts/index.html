@@ -21,6 +21,7 @@
     <p><input type="submit" value="Submit" /> <input type="reset" value="Reset" /></p>
 </form>
 
+
 <ul>
     <li th:each="post : ${posts}">
         <span th:text="${post.content}"></span>
@@ -62,6 +63,13 @@
             <input type="hidden" name="id" th:value="${post.id}"/>
             <input type="submit" value="Delete" class="btn btn-sm btn-danger"/>
         </form>
+
+        <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post" style="display:inline;">
+            <button type="submit">
+                <img src="/images/emerald.png" alt="Like" width="24">
+            </button>
+        </form>
+        <span th:text="${post.likes}"></span>
     </li>
 </ul>
 
