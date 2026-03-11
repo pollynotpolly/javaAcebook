@@ -10,10 +10,10 @@
 <nav th:replace="~{fragments/navbar :: navbar}"></nav>
 
 <div class="container content-container mt-5">
-    <h1 class="display-3 text-center mb-5 text-light">Posts</h1>
+    <h1 class="display-3 text-center mb-5 text-emerald">Posts</h1>
 
     <!-- User greeting -->
-    <div sec:authorize="isAuthenticated()" id="greeting" class="mb-4 text-center text-light">
+    <div sec:authorize="isAuthenticated()" id="greeting" class="mb-4 text-center text-emerald">
         Signed in as <span sec:authentication="principal.attributes['email']"></span>
     </div>
 

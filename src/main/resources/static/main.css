@@ -1,41 +1,104 @@
 :root {
-  --dark-emerald: #1E5631;     /* Navbar/text */
-  --vivid-lime: #A4DE02;       /* Accents */
-  --lima: #76BA1B;             /* Secondary */
-  --elegant-green: #4C9A2A;    /* Buttons */
-  --eden: #ACDF87;             /* Highlights */
-  --eco-green: #68BB59;        /* DARKER GREEN - primary bg */
-
+  --cream-bg: #FFFBEA;          /* Main background (soft cream) */
+  --card-bg: #FFFFFF;           /* Card and form background */
+  --dark-green: #1E5631;        /* Text, buttons, accents */
+  --lime-green: #A4DE02;        /* Hover/active accents */
+  --shadow-green: rgba(30, 86, 49, 0.4); /* Green shadow */
   --text-dark: #1E5631;
   --text-light: #FFFFFF;
-  --text-muted: #666666;
-  --bg-primary: #1E5631;   /* Darker green */
-  --bg-secondary: #FFFFFF;          /* Cards - white */
 }
 
-
-/* 2. BODY */
-body {
-  background: linear-gradient(135deg, var(--bg-primary) 0%, #5aa350 100%);
-  min-height: 100vh;
-  font-family: system-ui, -apple-system, sans-serif;
-}
-
+/* === BODY & MAIN BACKGROUND === */
+body,
+.content-wrapper,
 .content-container {
-  background-color: var(--bg-primary) !important;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(30, 86, 49, 0.3);
-  padding: 3rem;
-  margin: 2rem auto;
+  background-color: var(--cream-bg) !important;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--text-dark) !important;
 }
 
-.content-wrapper {
-  background: linear-gradient(135deg, var(--bg-primary) 0%, #5aa350 100%);
-  min-height: 100vh;
-  padding: 80px 0 40px;
+/* === TEXT === */
+h1, h2, h3, h4, h5, h6,
+p, span, label, a, li, td, th {
+  color: var(--text-dark) !important;
 }
 
-/* 3. NAVBAR */
+/* === CARDS & POSTS === */
+.card,
+.post-main {
+  background-color: var(--card-bg) !important;
+  border: 1px solid;
+  border-color: dark-green: #1E5631;!important;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px var(--shadow-green) !important;
+  color: var(--text-dark) !important;
+}
+
+.post-main:hover {
+  box-shadow: 0 6px 22px rgba(164, 222, 2, 0.3); /* subtle lime tint on hover */
+}
+
+/* === FORMS === */
+.form-control {
+  background-color: #FFFDF2;
+  border: 1px solid rgba(30, 86, 49, 0.25);
+  color: var(--text-dark);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.form-control:focus {
+  border-color: var(--lime-green);
+  box-shadow: 0 0 0 0.2rem rgba(164, 222, 2, 0.3);
+}
+
+/* === BUTTONS === */
+.btn-primary,
+input[type="submit"].btn-primary {
+  background-color: var(--dark-green) !important;
+  border-color: var(--dark-green) !important;
+  color: var(--text-light) !important;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover,
+input[type="submit"].btn-primary:hover {
+  background-color: var(--lime-green) !important;
+  border-color: var(--lime-green) !important;
+  color: var(--dark-green) !important;
+}
+
+.btn-secondary {
+  background-color: var(--lime-green) !important;
+  border-color: var(--lime-green) !important;
+  color: var(--dark-green) !important;
+}
+
+/* === UTILITIES & TEXT HELPERS === */
+.text-green { color: var(--dark-green) !important; }
+.bg-cream { background-color: var(--cream-bg) !important; }
+.bg-green { background-color: var(--dark-green) !important; }
+.shadow-green { box-shadow: 0 4px 15px var(--shadow-green) !important; }
+
+/* === MODALS === */
+.modal-content {
+  background-color: var(--card-bg);
+  color: var(--text-dark);
+  box-shadow: 0 8px 30px var(--shadow-green);
+}
+
+.modal .btn-primary {
+  background-color: var(--dark-green);
+  border-color: var(--dark-green);
+}
+
+.modal .btn-primary:hover {
+  background-color: var(--lime-green);
+  border-color: var(--lime-green);
+  color: var(--dark-green);
+}
+
+/* NAVBAR */
 .navbar-emerald {
   background-color: var(--dark-emerald) !important;
   border-bottom: 3px solid var(--lima);
@@ -54,101 +117,6 @@ body {
 .navbar-emerald .nav-link:hover {
   color: var(--text-light) !important;
   background-color: var(--lima);
-}
-
-/* 4. BUTTONS - Override Bootstrap */
-.btn-primary,
-input[type="submit"].btn-primary {
-  background-color: var(--elegant-green) !important;
-  border-color: var(--elegant-green) !important;
-  color: var(--text-light) !important;
-}
-.btn-primary:hover,
-input[type="submit"].btn-primary:hover {
-  background-color: var(--lima) !important;
-  border-color: var(--lima) !important;
-}
-
-
-.btn-secondary {
-  background-color: var(--eco-green);
-  border-color: var(--eco-green);
-}
-
-/* 5. FORMS */
-.form-control {
-  border: 2px solid #E0E0E0;
-  border-radius: 8px;
-  padding: 0.75rem;
-}
-
-.form-control:focus {
-  border-color: var(--elegant-green);
-  box-shadow: 0 0 0 0.2rem rgba(76, 154, 42, 0.25);
-}
-
-/* 6. CARDS */
-.card {
-  background-color: var(--bg-secondary) !important; /* White */
-  border: 3px solid
-   border-color: #000000;!important;
-  box-shadow: 0 4px 15px rgba(76, 154, 42, 0.1);
-}
-
-/* 7. POSTS */
-.posts-main {
-    border-collapse: collapse;
-    width: 100%;
-    background-color: var(--bg-secondary);
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 10px rgba(30, 86, 49, 0.1);
-}
-
-.post-main {
-    border: 1px solid
-    border-color: #000000;
-    padding: 1rem;
-    text-align: left;
-    margin-bottom: 0.5rem;
-    background-color: var(--bg-secondary);
-    border-radius: 6px;
-    transition: all 0.2s ease;
-}
-
-.post-main:hover {
-    border-color: var(--lima);
-    box-shadow: 0 4px 12px rgba(118, 186, 27, 0.15);
-}
-
-/* 8. UTILITIES */
-.bg-emerald { background-color: var(--dark-emerald) !important; }
-.text-emerald { color: var(--dark-emerald) !important; }
-.border-emerald { border-color: var(--dark-emerald) !important; }
-
-.bg-elegant { background-color: var(--elegant-green) !important; }
-.bg-eden { background-color: var(--eden) !important; }
-
-/* MODAL BUTTONS */
-.modal .btn-primary {
-  background-color: var(--elegant-green) !important;
-  border-color: var(--elegant-green) !important;
-}
-
-.modal .btn-primary:hover {
-  background-color: var(--lima) !important;
-  border-color: var(--lima) !important;
-}
-
-.modal .btn-secondary {
-  background-color: var(--eco-green) !important;
-  border-color: var(--eco-green) !important;
-}
-
-/* DELETE BUTTON */
-.btn-danger {
-  background-color: #dc3545 !important;
-  border-color: #dc3545 !important;
 }
 
 
