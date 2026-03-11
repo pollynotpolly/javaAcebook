@@ -51,12 +51,34 @@
                     <!-- Action buttons -->
                     <div class="d-flex gap-2 align-items-center flex-wrap">
                         <!-- Update (only for own posts) -->
-                        <th:block th:if="${post.user != null and post.user.username == #authentication.principal.attributes['email']}">
+                            <th:block th:if="${post.user != null and post.user.username == #authentication.principal.attributes['email']}">
                             <button type="button" class="btn btn-sm btn-secondary"
                                     data-bs-toggle="modal"
                                     th:attr="data-bs-target='#' + 'editModal' + ${post.id}">
                                 Update
                             </button>
+                            <div class="modal fade" th:id="'editModal' + ${post.id}" tabindex="-1">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title text-emerald">Edit Post</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form th:action="@{/posts/{id}(id=${post.id})}" method="post">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Content</label>
+                                                    <input type="text" class="form-control" name="content" th:value="${post.content}"/>
+                                                </div>
+                                                <div class="d-flex gap-2">
+                                                    <button type="submit" class="btn btn-primary">Update Post</button>
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </th:block>
 
                         <!-- Delete (only for own posts) -->
@@ -80,32 +102,6 @@
         </div>
     </div>
 </div>
-
-<th:block th:each="post : ${posts}">
-    <div class="modal fade" th:id="'editModal' + ${post.id}" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title text-emerald">Edit Post</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <form th:action="@{/posts/{id}(id=${post.id})}" method="post">
-                        <div class="mb-3">
-                            <label class="form-label">Content</label>
-                            <input type="text" class="form-control" name="content" th:value="${post.content}"/>
-                        </div>
-                        <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-primary">Update Post</button>
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-</th:block>
-
 <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
 
 </body>
