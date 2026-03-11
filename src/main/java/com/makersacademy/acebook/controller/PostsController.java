@@ -5,6 +5,8 @@ import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
+import com.makersacademy.acebook.model.Like;
+import com.makersacademy.acebook.repository.LikeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
@@ -24,6 +26,9 @@ public class PostsController {
 
     @Autowired
     UserRepository userRepository;
+
+    @Autowired
+    LikeRepository likeRepository;
 
     @GetMapping("/posts")
     public String index(Model model) {
@@ -72,13 +77,26 @@ public class PostsController {
     }
 
     @PostMapping("/posts/{id}/like")
-    public RedirectView likePost(@PathVariable Long id) {
+    public RedirectView likePost(@PathVariable Long id, @AuthenticationPrincipal OidcUser principal) {
+
         Post post = repository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Post not found: " + id));
 
-        post.setLikes(post.getLikes() + 1);
+        User user = userRepository.findByUsername(principal.getEmail());
 
-        repository.save(post);
+        if (!likeRepository.existsByPostAndUser(post, user)) {
+            Like like = new Like();
+            like.setPost(post);
+            like.setUser(user);
+            likeRepository.save(like);
+
+            post.setLikes(post.getLikes() + 1);
+            repository.save(post);
+        }
+
         return new RedirectView("/posts");
     }
 }
+
+
+
