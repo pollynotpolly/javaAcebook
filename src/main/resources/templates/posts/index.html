@@ -27,11 +27,12 @@
         <span th:text="${post.user != null ? ' - posted by ' + post.user.getUsername() : ''}"></span>
 
         <!-- Update Post Button -->
-        <button type="button" class="btn btn-sm btn-secondary"
-                data-bs-toggle="modal"
-                th:data-bs-target="'#editModal' + ${post.id}">
-            Update Post
-        </button>
+        <th:block th:if="${post.user != null and post.user.username == #authentication.principal.attributes['email']}">
+            <button type="button" class="btn btn-sm btn-secondary"
+                    data-bs-toggle="modal"
+                    th:data-bs-target="'#editModal' + ${post.id}">
+                Update Post
+            </button>
 
         <!-- Edit Modal -->
         <div class="modal fade" th:id="'editModal' + ${post.id}" tabindex="-1">
@@ -54,6 +55,7 @@
                 </div>
             </div>
         </div>
+        </th:block>
 
         <!-- Delete Form -->
         <form th:action="@{/posts/delete}" method="post" style="display:inline">
