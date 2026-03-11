@@ -63,7 +63,6 @@ public class PostsController {
         Post existing = repository.findById(id)
                  .orElseThrow(() -> new IllegalArgumentException("Post not found: " + id));
 
-        existing.setTitle(post.getTitle());
         existing.setContent(post.getContent());
 
         repository.save(existing);

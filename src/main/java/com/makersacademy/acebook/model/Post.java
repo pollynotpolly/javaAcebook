@@ -18,7 +18,6 @@ public class Post {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String title;
     private String content;
 
     @Column(name = "created_at")
@@ -40,8 +39,7 @@ public class Post {
 
     public Post() {}
 
-    public Post(String title, String content) {
-        this.title = title;
+    public Post(String content) {
         this.content = content;
 
     }
