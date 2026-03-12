@@ -28,6 +28,9 @@ public class Post {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    @Column(name = "image_filename")
+    private String imageFilename;
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
