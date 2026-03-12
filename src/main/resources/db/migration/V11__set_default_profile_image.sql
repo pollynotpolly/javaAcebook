@@ -1,0 +1,1 @@
+ALTER TABLE users ALTER COLUMN image_filename SET DEFAULT 'placeholder.png';

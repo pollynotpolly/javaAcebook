@@ -8,6 +8,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
@@ -33,8 +34,10 @@ public class UsersController {
     }
 
     @GetMapping("/profile")
-    public ModelAndView homeView(){
+    public ModelAndView homeView( @AuthenticationPrincipal OidcUser principal){
         ModelAndView modelAndView = new ModelAndView("profile");
+        User user = userRepository.findByUsername(principal.getEmail());
+        modelAndView.addObject("user", user);
         return modelAndView;
     }
 
