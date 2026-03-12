@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS comment_likes CASCADE;
 CREATE TABLE comment_likes (
                                id BIGSERIAL PRIMARY KEY,
                                comment_id BIGINT NOT NULL REFERENCES comments(id),
