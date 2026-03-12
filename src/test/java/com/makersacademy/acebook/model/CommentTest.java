@@ -1,4 +1,4 @@
-package com.makersacademy.acebook.feature;
+package com.makersacademy.acebook.model;
 
 import static org.junit.jupiter.api.Assertions.*;
 

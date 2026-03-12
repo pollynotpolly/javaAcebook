@@ -1,0 +1,350 @@
+:root {
+  --cream-bg: #FFFBEA;          /* Main background (soft cream) */
+  --card-bg: #FFFFFF;           /* Card and form background */
+  --dark-green: #1E5631;        /* Text, buttons, accents */
+  --lime-green: #A4DE02;        /* Hover/active accents */
+  --shadow-green: rgba(30, 86, 49, 0.4); /* Green shadow */
+  --text-dark: #1E5631;
+  --text-light: #FFFFFF;
+}
+
+/* === BODY & MAIN BACKGROUND === */
+body,
+.content-wrapper,
+.content-container {
+  background-color: var(--cream-bg) ;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--text-dark);
+}
+
+/* === TEXT === */
+h1, h2, h3, h4, h5, h6,
+p, span, label, a, li, td, th {
+  color: var(--text-dark) ;
+}
+
+/* === CARDS & POSTS === */
+.card,
+.post-main {
+  background-color: var(--card-bg) ;
+  border: 1px solid;
+  border-color: var(#1E5631);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px var(--shadow-green) ;
+  color: var(--text-dark) ;
+}
+
+.post-main:hover {
+  box-shadow: 0 6px 22px rgba(164, 222, 2, 0.3); /* subtle lime tint on hover */
+}
+
+/* === FORMS === */
+.form-control {
+  background-color: #FFFDF2;
+  border: 1px solid rgba(30, 86, 49, 0.25);
+  color: var(--text-dark);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.form-control:focus {
+  border-color: var(--lime-green);
+  box-shadow: 0 0 0 0.2rem rgba(164, 222, 2, 0.3);
+}
+
+/* === BUTTONS === */
+.btn-primary,
+input[type="submit"].btn-primary {
+  background-color: var(--dark-green);
+  border-color: var(--dark-green) ;
+  color: var(--text-light) ;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover,
+input[type="submit"].btn-primary:hover {
+  background-color: var(--lime-green) ;
+  border-color: var(--lime-green) ;
+  color: var(--dark-green) ;
+}
+
+.btn-secondary {
+  background-color: var(--lime-green) ;
+  border-color: var(--lime-green) ;
+  color: var(--dark-green) ;
+}
+
+/* === UTILITIES & TEXT HELPERS === */
+.text-green { color: var(--dark-green) ; }
+.bg-cream { background-color: var(--cream-bg) ; }
+.bg-green { background-color: var(--dark-green) ; }
+.shadow-green { box-shadow: 0 4px 15px var(--shadow-green) ; }
+
+/* === MODALS === */
+.modal-content {
+  background-color: var(--card-bg);
+  color: var(--text-dark);
+  box-shadow: 0 8px 30px var(--shadow-green);
+}
+
+.modal .btn-primary {
+  background-color: var(--dark-green);
+  border-color: var(--dark-green);
+}
+
+.modal .btn-primary:hover {
+  background-color: var(--lime-green);
+  border-color: var(--lime-green);
+  color: var(--dark-green);
+}
+
+/* NAVBAR */
+.navbar-emerald {
+  background-color: #1a1a1a ;
+  border-bottom: 3px solid var(--lime-green);
+}
+
+.navbar-emerald .navbar-brand {
+  color: var(--text-light) ;
+  font-weight: 700;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Playfair Display', serif;
+}
+
+.navbar-emerald .navbar-brand img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.navbar-emerald .nav-link {
+  color: #E0F0E0 ;
+}
+
+.navbar-emerald .nav-link:hover {
+  color: var(--text-light) ;
+  background-color: var(--lime-green);
+}
+
+.btn-emerald {
+  background-color: var(--dark-green);
+  color: var(--text-light) ;
+  border-radius: 25px;
+  padding: 0.7rem 2rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.15s;
+  border: none;
+}
+
+.btn-emerald:hover {
+  background-color: var(--lime-green);
+  color: var(--dark-green) ;
+  transform: translateY(-2px);
+}
+/* === WELCOME PAGE === */
+body.welcome-page {
+  padding-top: 70px;
+  font-family: 'Lato', sans-serif;
+}
+
+.welcome-page .hero-section {
+  background: radial-gradient(ellipse at 50% 40%, #d4edda 0%, var(--cream-bg) 65%);
+  padding: 60px 0 40px;
+  text-align: center;
+}
+
+.welcome-page .hero-section img.gem-logo {
+  width: 110px;
+  margin-bottom: 1.2rem;
+  filter: drop-shadow(0 6px 20px rgba(76, 175, 80, 0.5));
+  animation: gemPulse 3.5s ease-in-out infinite;
+}
+
+@keyframes gemPulse {
+  0%, 100% { transform: scale(1); }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 10px 28px rgba(76, 175, 80, 0.75));
+  }
+}
+
+.welcome-page .hero-section h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--dark-green);
+}
+
+.welcome-page .hero-section h1 span {
+  color: var(--lime-green) ;
+}
+
+.welcome-page .hero-section .lead {
+  color: var(--text-dark);
+  font-weight: 300;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+}
+
+.welcome-page .features-section {
+  background: #ede8d5;
+  padding: 60px 0 40px;
+  text-align: center;
+}
+
+.welcome-page .section-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--dark-green);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+}
+
+.welcome-page .section-subtitle {
+  color: var(--text-dark);
+  font-weight: 300;
+  margin-bottom: 40px;
+}
+
+.welcome-page .ballWrapper {
+  width: 160px;
+  height: 160px;
+  position: relative;
+  display: inline-block;
+  z-index: 100;
+  cursor: pointer;
+}
+
+.welcome-page .ball {
+  width: 160px;
+  height: 110px;
+  clip-path: polygon(15% 0%, 85% 0%, 100% 40%, 50% 100%, 0% 40%);
+  background: linear-gradient(160deg, #e8f5e9 0%, white 45%, #c8e6c9 100%);
+  border: 2px solid #a8d5a2;
+  position: absolute;
+  top: 0;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--dark-green) ;
+  text-align: center;
+  padding: 0.4rem 1rem 1.5rem 1rem;
+  animation: jump 1.4s infinite;
+}
+
+.welcome-page .ballShadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 10;
+  margin-left: -30px;
+  width: 60px;
+  height: 10px;
+  background: rgba(20,20,20,0.15);
+  box-shadow: 0 0 18px 18px rgba(0,0,5,0.05);
+  border-radius: 50%;
+  animation: shrink 1.5s infinite;
+}
+
+@keyframes jump {
+  0% { top: 0; animation-timing-function: ease-in; }
+  50% { top: 20px; animation-timing-function: ease-out; }
+  100% { top: 0; animation-timing-function: ease-in; }
+}
+
+@keyframes shrink {
+  0% {
+    margin-left: -30px;
+    width: 60px;
+    box-shadow: 0 0 18px 18px rgba(20,20,20,0.15);
+    animation-timing-function: ease-in;
+  }
+  50% {
+    margin-left: -20px;
+    width: 40px;
+    box-shadow: 0 0 18px 18px rgba(20,20,20,0.25);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    margin-left: -30px;
+    width: 60px;
+    box-shadow: 0 0 18px 18px rgba(20,20,20,0.15);
+    animation-timing-function: ease-in;
+  }
+}
+
+.welcome-page .flip-container {
+  display: inline-block;
+  width: 160px;
+  margin: 10px;
+  vertical-align: top;
+}
+
+.welcome-page .flip-container .flipper {
+  position: relative;
+  width: 160px;
+  min-height: 110px;
+}
+
+.welcome-page .flip-container .flipper .front {
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 160px;
+  height: 160px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: perspective(1000px) rotateY(0);
+  -webkit-transform: perspective(1000px) rotateY(0);
+  transition: 0.6s;
+  background: transparent;
+  z-index: 2;
+}
+
+.welcome-page .flip-container .flipper .back {
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 160px;
+  height: 110px;
+  clip-path: polygon(15% 0%, 85% 0%, 100% 40%, 50% 100%, 0% 40%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: perspective(1000px) rotateY(180deg);
+  -webkit-transform: perspective(1000px) rotateY(180deg);
+  transition: 0.6s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 1rem 1.5rem 1rem;
+  text-align: center;
+  background: var(--dark-green);
+  color: #d4edda;
+}
+
+.welcome-page .flip-container:hover .flipper .front {
+  transform: perspective(1000px) rotateY(-179.9deg);
+  -webkit-transform: perspective(1000px) rotateY(-179.9deg);
+}
+
+.welcome-page .flip-container:hover .flipper .back {
+  z-index: 3;
+  transform: perspective(1000px) rotateY(0);
+  -webkit-transform: perspective(1000px) rotateY(0);
+}
+
+.welcome-page .flip-container .flipper .back p {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 300;
+  margin: 0;
+  color: #d4edda;
+}
