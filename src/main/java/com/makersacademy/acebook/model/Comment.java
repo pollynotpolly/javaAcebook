@@ -19,6 +19,9 @@ public class Comment {
 
     private String content;
 
+    @Column (name = "likes")
+    private int likes = 0;
+
     @ManyToOne
     @JoinColumn(name = "post_id") // the foreign key column in the comments table
     private Post post;
