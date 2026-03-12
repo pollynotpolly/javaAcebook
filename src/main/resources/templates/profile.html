@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+<head lang="en">
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+    <title>Emerald Network</title>
+
+</head>
+<body>
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+    <!--
+    <div sec:authorize="isAuthenticated()" id="greeting">
+        Signed in as <span sec:authentication="principal.attributes['email']"></span>
+    </div>
+    -->
+
+    <div class="container mt-4">
+        <h3>Stay polished. stay connected</h3>
+
+        <div class="row justify-content-center mt-4 mb-5">
+            <div class="col-lg-8 col-md-10">
+                <div class="card p-4 shadow-sm">
+                    <div th:object="${user}" class="card" style="width: 18rem;">
+                        <img th:with="imagePath=${user.getImageFilename() != null && !user.imageFilename.isEmpty() ?  user.getImageFilename() : 'placeholder.png'}"
+                                th:src="@{/images/profile/{filename}(filename=${imagePath})}"
+                             th:alt="${name}"
+                             th:if="${user.getImageFilename() != null}" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${user.name != null && !user.name.isEmpty() ? user.name : #strings.substringBefore(user.getUsername(), '@')}"></h5>
+                            <p th:text="${user.getBio()}" class="card-text"></p>
+                            <button type="button" class="btn btn-sm btn-primary"
+                                    data-bs-toggle="modal"
+                                    th:attr="data-bs-target='#' + 'editModal' + ${user.id}">
+                                Update
+                            </button>
+                        </div>
+                    </div>
+
+                        <div class="modal fade" th:id="'editModal' + ${user.id}" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title text-emerald">Edit Profile</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form th:action="@{/profile}" th:object="${user}" method="post">
+                                            <div class="mb-3">
+                                                <label class="form-label fs-4 text-emerald mb-3 d-block">Username:</label>
+                                                <input type="text" class="form-control form-control-lg" th:field="*{name}" />
+                                                <label class="form-label fs-4 text-emerald mb-3 d-block">Bio:</label>
+                                                <input type="text" class="form-control form-control-lg" th:field="*{bio}" />
+                                                <label class="form-label fs-4 text-emerald mb-3 d-block">Profile Image:</label>
+                                                <input type="text" class="form-control form-control-lg" th:field="*{imageFilename}" />
+                                            </div>
+                                            <div class="d-flex gap-2">
+                                                <input type="submit" value="Update" class="btn btn-primary btn-lg flex-fill" />
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
