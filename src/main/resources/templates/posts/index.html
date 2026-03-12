@@ -99,6 +99,25 @@
                         <span class="text-muted small" th:text="${post.likes} + ' likes'">0 likes</span>
                         </div>
 
+
+                        <ul>
+                            <li th:each="comment : ${post.comments}">
+
+                                <span th:text="${comment.content}"></span>
+
+                                <!-- Like button for comment -->
+                                <form th:action="@{/comments/{id}/like(id=${comment.id})}" method="post" style="display:inline">
+                                    <button type="submit" class="btn btn-sm p-0">
+                                        <img src="/images/emerald.png" alt="Like" width="20" height="20">
+                                    </button>
+                                </form>
+
+                                <!-- Like counter -->
+                                <span class="text-muted small" th:text="${comment.likes} + ' likes'">0 likes</span>
+
+                            </li>
+                        </ul>
+
                         <!--Comments-->
                     <span class="text-muted small" th:text="${post.likes} + ' likes'">0 likes</span>
                 </div>
@@ -117,10 +136,17 @@
                 </div>
 
                 <ul class="list-group mt-3">
-                    <li class="list-group-item"
-                        th:each="comment : ${post.comments}"
-                        th:text="${comment.content}"></li>
+                    <li class="list-group-item" th:each="comment : ${post.comments}">
+                        <span th:text="${comment.content}"></span>
+
+                        <form th:action="@{/comments/{id}/like(id=${comment.id})}" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-sm p-0">
+                                <img src="/images/emerald.png" alt="Like" width="20" height="20">
+                            </button>
+                        </form>
+                    </li>
                 </ul>
+
                     </div>
                 </div>
             </div>
