@@ -15,6 +15,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 
@@ -62,7 +63,7 @@ public class PostsController {
         repository.save(post);
         return new RedirectView("/posts");
     }
-
+    @Transactional
     @PostMapping("/posts/delete")
     public RedirectView deletePost(@RequestParam Long id) {
         Post post = repository.findById(id)
