@@ -1,38 +1,57 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <style>
-        .navbar-emerald {
-            background-color: #1a5c38;
-        }
-        .navbar-emerald .nav-link,
-        .navbar-emerald .navbar-brand {
-            color: #d4edda;
-        }
-        .navbar-emerald .nav-link:hover,
-        .navbar-emerald .navbar-brand:hover {
-            color: #ffffff;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
-<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark navbar-emerald">
-    <div class="container" >
-        <a class="navbar-brand fw-bold fs-2 d-flex align-items-center gap-2" th:href="@{/}">
-            <img src="/images/emerald.png" alt="Emerald Network" width="32" height="32" class="rounded">
-            <span class="text-light">Emerald Network</span>
+
+<!-- NAVBAR foR VISITORS ON WELCOME PAGE -->
+<nav th:fragment="navbar-public" class="navbar navbar-expand-md navbar-dark fixed-top navbar-emerald">
+    <div class="container">
+
+        <a class="navbar-brand" th:href="@{/}">
+            <img th:src="@{/images/emerald.png}" src="/images/emerald.png" alt="Emerald Network">
+            Emerald
         </a>
-        <ul class="navbar-nav">
+
+        <div class="ms-auto">
+            <a th:href="@{/posts}" class="btn-emerald">Login</a>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- NAVBAR FOR LOGGED IN USERS -->
+<nav th:fragment="navbar-private" class="navbar navbar-expand-md navbar-dark fixed-top navbar-emerald">
+    <div class="container">
+
+        <a class="navbar-brand" th:href="@{/home}">
+            <img th:src="@{/images/emerald.png}" src="/images/emerald.png" alt="Emerald Network">
+            Emerald
+        </a>
+
+        <ul class="navbar-nav ms-auto">
+
             <li class="nav-item">
                 <a class="nav-link" th:href="@{/profile}">Profile</a>
+                <a class="nav-link" th:href="@{/home}">Home</a>
+            </li>
+
             <li class="nav-item">
                 <a class="nav-link" th:href="@{/posts}">Posts</a>
             </li>
+
             <li class="nav-item">
-                <a class="nav-link" th:href="@{/logout}">Log Out</a>
+                <a class="nav-link" th:href="@{/}">Log Out</a>
             </li>
+
         </ul>
+
     </div>
 </nav>
+
 </body>
 </html>
