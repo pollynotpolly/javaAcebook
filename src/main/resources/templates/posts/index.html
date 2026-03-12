@@ -22,10 +22,12 @@
     <div class="row justify-content-center mb-5">
         <div class="col-lg-8 col-md-10">
             <div class="card p-4 shadow-sm">
-                <form th:action="@{/posts}" th:object="${post}" method="post">
+                <form th:action="@{/posts}" th:object="${post}" method="post" enctype="multipart/form-data">
                     <div class="mb-4">
                         <label class="form-label fs-4 text-emerald mb-3 d-block">What's on your mind?</label>
                         <input type="text" class="form-control form-control-lg" th:field="*{content}" />
+                        <label class="form-label fs-4 text-emerald mb-3 d-block mt-3">Image (optional):</label>
+                        <input type="file" name="image" accept="image/*" class="form-control form-control-lg"/>
                     </div>
                     <div class="d-flex gap-2">
                         <input type="submit" value="Post" class="btn btn-primary btn-lg flex-fill" />
@@ -43,7 +45,10 @@
                 <div class="card-body p-4">
                     <!-- Post content -->
                     <p class="mb-3 fs-5 text-emerald lh-lg" th:text="${post.content}">Post content</p>
-
+                    <img th:if="${post.imageFilename != null and !post.imageFilename.isEmpty()}"
+                         th:src="@{/images/post/{filename}(filename=${post.imageFilename})}"
+                         class="img-fluid rounded mb-3"
+                         alt="Post image"/>
                     <!-- Username -->
                     <small class="text-muted d-block mb-3"
                            th:text="${post.user != null ? ' - posted by ' + #strings.substringBefore(post.user.getUsername(), '@') : ''}">

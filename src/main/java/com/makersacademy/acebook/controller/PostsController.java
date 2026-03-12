@@ -14,10 +14,17 @@ import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.view.RedirectView;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.List;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.List;
+import java.util.UUID;
 
 
 @Controller
@@ -40,6 +47,15 @@ public class PostsController {
         //Iterable<Post> posts = repository.findAll();
         List<Post> posts = repository.findAllByOrderByCreatedAtDesc();
 
+        posts.forEach(post -> {
+            if (post.getImageFilename() != null && !post.getImageFilename().isEmpty()) {
+                Path imagePath = Paths.get(System.getProperty("user.dir"), "src/main/resources/static/images/post", post.getImageFilename());
+                if (!Files.exists(imagePath)) {
+                    post.setImageFilename(null);
+                }
+            }
+        });
+
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
         model.addAttribute("newComment", new Comment()); //creating empty comment
@@ -55,11 +71,18 @@ public class PostsController {
     }
 
     @PostMapping("/posts")
-    public RedirectView create(@ModelAttribute Post post, @AuthenticationPrincipal OidcUser principal) {
-        System.out.println("Principal email: " + principal.getEmail());
+    public RedirectView create(@ModelAttribute Post post, @RequestParam(required = false) MultipartFile image, @AuthenticationPrincipal OidcUser principal) throws IOException {
         User user = userRepository.findByUsername(principal.getEmail());
-        System.out.println("Found user: " + user);
         post.setUser(user);
+
+        if (image != null && !image.isEmpty()) {
+            String filename = UUID.randomUUID() + "_" + image.getOriginalFilename();
+            Path uploadPath = Paths.get(System.getProperty("user.dir"), "src/main/resources/static/images/post", filename);
+            Files.createDirectories(uploadPath.getParent());
+            Files.copy(image.getInputStream(), uploadPath, StandardCopyOption.REPLACE_EXISTING);
+            post.setImageFilename(filename);
+        }
+
         repository.save(post);
         return new RedirectView("/posts");
     }
