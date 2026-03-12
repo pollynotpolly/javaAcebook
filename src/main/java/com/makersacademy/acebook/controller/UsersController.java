@@ -45,6 +45,15 @@ public class UsersController {
     public ModelAndView homeView( @AuthenticationPrincipal OidcUser principal){
         ModelAndView modelAndView = new ModelAndView("profile");
         User user = userRepository.findByUsername(principal.getEmail());
+
+        //Check that the image file still exists, if it doesn't show the placeholder
+        if (user.getImageFilename() != null && !user.getImageFilename().equals("placeholder.png")) {
+            Path imagePath = Paths.get(System.getProperty("user.dir"), "src/main/resources/static/images/profile", user.getImageFilename());
+            if (!Files.exists(imagePath)) {
+                user.setImageFilename("placeholder.png");
+            }
+        }
+
         modelAndView.addObject("user", user);
         return modelAndView;
     }
