@@ -3,6 +3,7 @@ package com.makersacademy.acebook.controller;
 import com.makersacademy.acebook.model.Comment;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.CommentRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.model.Like;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 
@@ -29,6 +31,9 @@ public class PostsController {
 
     @Autowired
     LikeRepository likeRepository;
+
+    @Autowired
+    CommentRepository commentRepository;
 
     @GetMapping("/posts")
     public String index(Model model) {
@@ -58,10 +63,16 @@ public class PostsController {
         repository.save(post);
         return new RedirectView("/posts");
     }
-
+    @Transactional
     @PostMapping("/posts/delete")
     public RedirectView deletePost(@RequestParam Long id) {
-        repository.deleteById(id);
+        Post post = repository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Post not found: " + id));
+
+        commentRepository.deleteByPost(post);
+        likeRepository.deleteByPost(post);
+        repository.delete(post);
+
         return new RedirectView("/posts");
     }
       

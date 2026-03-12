@@ -7,4 +7,6 @@ import org.springframework.data.repository.CrudRepository;
 
 public interface LikeRepository extends CrudRepository<Like, Long> {
     boolean existsByPostAndUser(Post post, User user);
+    void deleteByPost(Post post);
 }
+
