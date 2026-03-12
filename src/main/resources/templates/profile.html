@@ -38,42 +38,7 @@
                             </button>
                         </div>
                     </div>
-                    <!--<form th:action="@{/profile}" th:object="${user}" method="post">
-                        <div class="mb-4">
-                            <label class="form-label fs-4 text-emerald mb-3 d-block">Username:</label>
-                            <input type="text" class="form-control form-control-lg" th:field="*{name}" />
 
-                            <label class="form-label fs-4 text-emerald mb-3 d-block">Bio:</label>
-                            <input type="text" class="form-control form-control-lg" th:field="*{bio}" />
-                            <label class="form-label fs-4 text-emerald mb-3 d-block">Profile Image:</label>
-                            <input type="text" class="form-control form-control-lg" th:field="*{imageFilename}" />
-
-
-                            <form th:action="@{/spaces/{id}/image(id=${space.id})}"
-                                  method="post"
-                                  enctype="multipart/form-data">
-                                <label>Image:</label>
-                                <input type="file" name="image" accept="image/*"/>
-                                <button type="submit">Upload image</button>
-                            </form>
-
-
-                            <img th:src="@{/images/profile/{filename}(filename=${user.getImageFilename()})}"
-                                 th:alt="${name}"
-                                 th:if="${user.getImageFilename() != null}"
-                                 class="mx-auto d-block"
-                                 />
-                        </div>
-                        <div class="d-flex gap-2">
-                            <input type="submit" value="Update" class="btn btn-primary btn-lg flex-fill" />
-                        </div>
-                    </form>
-                    <th:block th:object="${user}">
-                        <button type="button" class="btn btn-sm btn-secondary"
-                                data-bs-toggle="modal"
-                                th:attr="data-bs-target='#' + 'editModal' + ${user.id}">
-                            Update
-                        </button> -->
                         <div class="modal fade" th:id="'editModal' + ${user.id}" tabindex="-1">
                             <div class="modal-dialog">
                                 <div class="modal-content">
@@ -99,7 +64,6 @@
                                 </div>
                             </div>
                         </div>
-                    </th:block>
                 </div>
             </div>
         </div>
