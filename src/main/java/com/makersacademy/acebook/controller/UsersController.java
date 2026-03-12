@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
 @RestController
@@ -25,6 +26,12 @@ public class UsersController {
                 .findUserByUsername(username)
                 .orElseGet(() -> userRepository.save(new User(username)));
 
-        return new RedirectView("/home");
+        return new RedirectView("/profile");
+    }
+
+    @GetMapping("/profile")
+    public ModelAndView homeView(){
+        ModelAndView modelAndView = new ModelAndView("profile");
+        return modelAndView;
     }
 }

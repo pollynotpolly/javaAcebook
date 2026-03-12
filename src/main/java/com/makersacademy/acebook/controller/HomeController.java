@@ -18,12 +18,6 @@ public class HomeController {
 		return modelAndView;
 	}
 
-	@GetMapping("/home")
-	public ModelAndView homeView(){
-		ModelAndView modelAndView = new ModelAndView("home");
-
-		return modelAndView;
-	}
 }
 
 
