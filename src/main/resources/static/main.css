@@ -119,4 +119,37 @@ input[type="submit"].btn-primary:hover {
   background-color: var(--lima);
 }
 
+.error-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #FFFBEA;
+  }
 
+  .error-content {
+    text-align: center;
+  }
+
+  .error-content h1 {
+    font-size: 6rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    background-color: #FFFBEA;
+  }
+
+  .error-content p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+.pickaxe {
+  max-width: 300px;  /* Or use width: 300px; height: auto; */
+  margin: 0 auto;
+}
+
+.pickaxe .tenor-gif-embed {
+  width: 100% !important;
+  height: auto !important;
+}
