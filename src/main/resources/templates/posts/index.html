@@ -8,146 +8,139 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 </head>
 <body>
-    <nav th:replace="fragments/navbar :: navbar"></nav>
+<nav th:replace="fragments/navbar :: navbar"></nav>
 
-<div class="container content-container mt-5">
-    <h1 class="display-3 text-center mb-5 text-emerald">Posts</h1>
+<div class="page-wrapper">
+    <div class="container content-container mt-5">
+        <!-- ✅ TITLE & GREETING INSIDE CONTAINER -->
+        <h1 class="display-3 text-center mb-5 text-emerald">Posts</h1>
 
-    <!-- User greeting -->
-    <div sec:authorize="isAuthenticated()" id="greeting" class="mb-4 text-center text-emerald">
-        Signed in as <span sec:authentication="principal.attributes['email']"></span>
-    </div>
-
-    <!-- NEW POST FORM -->
-    <div class="row justify-content-center mb-5">
-        <div class="col-lg-8 col-md-10">
-            <div class="card p-4 shadow-sm">
-                <form th:action="@{/posts}" th:object="${post}" method="post" enctype="multipart/form-data">
-                    <div class="mb-4">
-                        <label class="form-label fs-4 text-emerald mb-3 d-block">What's on your mind?</label>
-                        <input type="text" class="form-control form-control-lg" th:field="*{content}" />
-                        <label class="form-label fs-4 text-emerald mb-3 d-block mt-3">Image (optional):</label>
-                        <input type="file" name="image" accept="image/*" class="form-control form-control-lg"/>
-                    </div>
-                    <div class="d-flex gap-2">
-                        <input type="submit" value="Post" class="btn btn-primary btn-lg flex-fill" />
-                        <input type="reset" value="Clear" class="btn btn-secondary btn-lg" />
-                    </div>
-                </form>
-            </div>
+        <!-- User greeting -->
+        <div sec:authorize="isAuthenticated()" id="greeting" class="mb-4 text-center text-emerald">
+            Signed in as <span sec:authentication="principal.attributes['email']"></span>
         </div>
-    </div>
 
-    <!-- POSTS  -->
-    <div th:each="post : ${posts}" class="row justify-content-center mb-4">
-        <div class="col-lg-8 col-md-10 col-sm-12">
-            <div class="card h-100 shadow-sm border-emerald">
-                <div class="card-body p-4">
-                    <!-- Post content -->
-                    <p class="mb-3 fs-5 text-emerald lh-lg" th:text="${post.content}">Post content</p>
-                    <img th:if="${post.imageFilename != null and !post.imageFilename.isEmpty()}"
-                         th:src="@{/images/post/{filename}(filename=${post.imageFilename})}"
-                         class="img-fluid rounded mb-3"
-                         alt="Post image"/>
-                    <!-- Username -->
-                    <small class="text-muted d-block mb-3"
-                           th:text="${post.user != null ? ' - posted by ' + #strings.substringBefore(post.user.getUsername(), '@') : ''}">
-                    </small>
-
-                    <!-- Action buttons -->
-                    <div class="d-flex gap-2 align-items-center flex-wrap">
-                        <!-- Update (only for own posts) -->
-                            <th:block th:if="${post.user != null and post.user.username == #authentication.principal.attributes['email']}">
-                            <button type="button" class="btn btn-sm btn-secondary updateButton"
-                                    data-bs-toggle="modal"
-                                    id="updateButton"
-                                    th:attr="data-bs-target='#' + 'editModal' + ${post.id}">
-                                Update
-                            </button>
-                            <div class="modal fade" th:id="'editModal' + ${post.id}" tabindex="-1">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title text-emerald">Edit Post</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <form th:action="@{/posts/{id}(id=${post.id})}" method="post">
-                                                <div class="mb-3">
-                                                    <label class="form-label">Content</label>
-                                                    <input type="text" class="form-control" name="content" th:value="${post.content}"/>
-                                                </div>
-                                                <div class="d-flex gap-2">
-                                                    <button type="submit" class="btn btn-primary">Update Post</button>
-                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </th:block>
-
-                        <!-- Delete (only for own posts) -->
-                        <th:block th:if="${post.user != null and post.user.username == #authentication.principal.attributes['email']}">
-                            <form th:action="@{/posts/delete}" method="post" style="display:inline">
-                                <input type="hidden" name="id" th:value="${post.id}"/>
-                                <input type="submit" value="Delete" class="btn btn-sm btn-danger"/>
-                            </form>
-                        </th:block>
-
-                        <!-- Like button -->
-                        <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post" style="display:inline">
-                            <button type="submit" class="btn btn-sm p-0">
-                                <img src="/images/emerald.png" alt="Like" width="24" height="24">
-                            </button>
-                        </form>
-                        <span class="text-muted small" th:text="${post.likes} + ' likes'">0 likes</span>
+        <!-- NEW POST FORM -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 col-md-10">
+                <div class="card p-4 shadow-sm">
+                    <form th:action="@{/posts}" th:object="${post}" method="post" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <label class="form-label fs-4 text-emerald mb-3 d-block">What's on your mind?</label>
+                            <input type="text" class="form-control form-control-lg" th:field="*{content}" />
+                            <label class="form-label fs-4 text-emerald mb-3 d-block mt-3">Image (optional):</label>
+                            <input type="file" name="image" accept="image/*" class="form-control form-control-lg"/>
                         </div>
-
-
-                        <!--Comments-->
-
-                </div>
-
-                <div class="mt-3">
-                    <form th:action="@{/posts/{id}/comments(id=${post.id})}"
-                          th:object="${newComment}" method="post">
-                        <div class="input-group">
-            <span class="input-group-text">
-                <i class="bi bi-chat"></i>
-            </span>
-                            <input type="text" class="form-control" th:field="*{content}" placeholder="Leave a gem...."/>
-                            <button type="submit" class="btn btn-sm btn-success">Comment</button>
+                        <div class="d-flex gap-2">
+                            <input type="submit" value="Post" class="btn btn-primary btn-lg flex-fill" />
+                            <input type="reset" value="Clear" class="btn btn-secondary btn-lg" />
                         </div>
                     </form>
                 </div>
+            </div>
+        </div>  <!-- ✅ FORM ROW CLOSED -->
 
-                <ul class="list-group mt-3">
-                    <li class="list-group-item" th:each="comment : ${post.comments}">
-                        <span th:text="${comment.content}"></span>
+        <!-- ✅ POSTS NOW INSIDE CONTAINER -->
+        <div th:each="post : ${posts}" class="row justify-content-center mb-4">
+            <div class="col-lg-8 col-md-10 col-sm-12">
+                <div class="card h-100 shadow-sm border-emerald">
+                    <div class="card-body p-4">
+                        <!-- Post content -->
+                        <p class="mb-3 fs-5 text-emerald lh-lg" th:text="${post.content}">Post content</p>
+                        <img th:if="${post.imageFilename != null and !post.imageFilename.isEmpty()}"
+                             th:src="@{/images/post/{filename}(filename=${post.imageFilename})}"
+                             class="img-fluid rounded mb-3"
+                             alt="Post image"/>
+                        <!-- Username -->
+                        <small class="text-muted d-block mb-3"
+                               th:text="${post.user != null ? ' - posted by ' + #strings.substringBefore(post.user.getUsername(), '@') : ''}">
+                        </small>
 
-                        <form th:action="@{/comments/{id}/like(id=${comment.id})}" method="post" style="display:inline">
-                            <button type="submit" class="btn btn-sm p-0">
-                                <img src="/images/emerald.png" alt="Like" width="20" height="20">
-                            </button>
+                        <!-- Action buttons -->
+                        <div class="d-flex gap-2 align-items-center flex-wrap">
+                            <!-- Update button + modal -->
+                            <th:block th:if="${post.user != null and post.user.username == #authentication.principal.attributes['email']}">
+                                <button type="button" class="btn btn-sm btn-secondary updateButton"
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target='#' + 'editModal' + ${post.id}">
+                                    Update
+                                </button>
+                                <div class="modal fade" th:id="'editModal' + ${post.id}" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title text-emerald">Edit Post</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form th:action="@{/posts/{id}(id=${post.id})}" method="post">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Content</label>
+                                                        <input type="text" class="form-control" name="content" th:value="${post.content}"/>
+                                                    </div>
+                                                    <div class="d-flex gap-2">
+                                                        <button type="submit" class="btn btn-primary">Update Post</button>
+                                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </th:block>
+
+                            <!-- Delete form -->
+                            <th:block th:if="${post.user != null and post.user.username == #authentication.principal.attributes['email']}">
+                                <form th:action="@{/posts/delete}" method="post" style="display:inline">
+                                    <input type="hidden" name="id" th:value="${post.id}"/>
+                                    <input type="submit" value="Delete" class="btn btn-sm btn-danger"/>
+                                </form>
+                            </th:block>
+
+                            <!-- Like button -->
+                            <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post" style="display:inline">
+                                <button type="submit" class="btn btn-sm p-0">
+                                    <img src="/images/emerald.png" alt="Like" width="24" height="24">
+                                </button>
+                            </form>
+                            <span class="text-muted small" th:text="${post.likes} + ' likes'">0 likes</span>
+                        </div> <!-- ✅ Action buttons closed -->
+                    </div> <!-- ✅ card-body closed -->
+
+                    <!-- Comments section -->
+                    <div class="mt-3">
+                        <form th:action="@{/posts/{id}/comments(id=${post.id})}"
+                              th:object="${newComment}" method="post">
+                            <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-chat"></i>
+                                    </span>
+                                <input type="text" class="form-control" th:field="*{content}" placeholder="Leave a gem...."/>
+                                <button type="submit" class="btn btn-sm btn-success">Comment</button>
+                            </div>
                         </form>
-
-                        <span class="text-muted small"
-                              th:text="${comment.likes} + ' likes'">0 likes</span>
-                    </li>
-                </ul>
-
                     </div>
+
+                    <ul class="list-group mt-3">
+                        <li class="list-group-item" th:each="comment : ${post.comments}">
+                            <span th:text="${comment.content}"></span>
+                            <form th:action="@{/comments/{id}/like(id=${comment.id})}" method="post" style="display:inline">
+                                <button type="submit" class="btn btn-sm p-0">
+                                    <img src="/images/emerald.png" alt="Like" width="20" height="20">
+                                </button>
+                            </form>
+                            <span class="text-muted small" th:text="${comment.likes} + ' likes'">0 likes</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
 <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
-
 </body>
-
 </html>
+
 
 

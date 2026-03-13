@@ -15,7 +15,25 @@ body,
   background-color: var(--cream-bg) ;
   font-family: system-ui, -apple-system, sans-serif;
   color: var(--text-dark);
+  margin-top: 2rem !important;
 }
+ /* === POSTS === */
+ .page-wrapper {
+     min-height: 100vh;
+     display: flex;
+     align-items: center;
+     background-color: var(--cream-bg) ;
+     padding-top: 2rem; /* Extra buffer if navbar overlaps */
+     padding-bottom: 2rem;
+ }
+
+ .profile-wrapper {
+    background-color: var(--cream-bg) ;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 0;
+ }
 
 /* === TEXT === */
 h1, h2, h3, h4, h5, h6,
