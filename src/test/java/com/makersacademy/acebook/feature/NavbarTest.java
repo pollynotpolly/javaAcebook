@@ -19,37 +19,50 @@ public class NavbarTest {
     public void setup() {
         System.setProperty("webdriver.chrome.driver", "/opt/homebrew/bin/chromedriver");
         driver = new ChromeDriver();
+        driver.manage().window().maximize();
         faker = new Faker();
     }
 
     @AfterEach
     public void tearDown() {
-        driver.close();
+        driver.quit();
     }
 
     @Test
-    public void homeLinkNavigatesToHome() {
+    public void profileLinkNavigatesToProfile() throws InterruptedException {
         String email = faker.name().username() + "@email.com";
 
         driver.get("http://localhost:8080/");
+        driver.findElement(By.linkText("Login")).click();
+        Thread.sleep(2000);
+
         driver.findElement(By.linkText("Sign up")).click();
+        Thread.sleep(2000);
+
         driver.findElement(By.name("email")).sendKeys(email);
         driver.findElement(By.name("password")).sendKeys("P@55qw0rd");
         driver.findElement(By.name("action")).click();
+        Thread.sleep(3000);
 
-        driver.findElement(By.linkText("Home")).click();
-        assertEquals("http://localhost:8080/home", driver.getCurrentUrl());
+        driver.findElement(By.linkText("Profile")).click();
+        assertEquals("http://localhost:8080/profile", driver.getCurrentUrl());
     }
 
     @Test
-    public void postsLinkNavigatesToPosts() {
+    public void postsLinkNavigatesToPosts() throws InterruptedException {
         String email = faker.name().username() + "@email.com";
 
         driver.get("http://localhost:8080/");
+        driver.findElement(By.linkText("Login")).click();
+        Thread.sleep(2000);
+
         driver.findElement(By.linkText("Sign up")).click();
+        Thread.sleep(2000);
+
         driver.findElement(By.name("email")).sendKeys(email);
         driver.findElement(By.name("password")).sendKeys("P@55qw0rd");
         driver.findElement(By.name("action")).click();
+        Thread.sleep(3000);
 
         driver.findElement(By.linkText("Posts")).click();
         assertEquals("http://localhost:8080/posts", driver.getCurrentUrl());
