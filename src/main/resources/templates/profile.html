@@ -23,19 +23,41 @@
         <div class="row justify-content-center mt-4 mb-5">
             <div class="col-lg-8 col-md-10">
                 <div class="card p-4 shadow-sm">
-                    <div th:object="${user}" class="card" style="width: 18rem;">
-                        <img th:with="imagePath=${user.getImageFilename() != null && !user.imageFilename.isEmpty() ?  user.getImageFilename() : 'placeholder.png'}"
-                                th:src="@{/images/profile/{filename}(filename=${imagePath})}"
-                             th:alt="${name}"
-                             th:if="${user.getImageFilename() != null}" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title" th:text="${user.name != null && !user.name.isEmpty() ? user.name : #strings.substringBefore(user.getUsername(), '@')}"></h5>
-                            <p th:text="${user.getBio()}" class="card-text"></p>
-                            <button type="button" class="btn btn-sm btn-primary"
-                                    data-bs-toggle="modal"
-                                    th:attr="data-bs-target='#' + 'editModal' + ${user.id}">
-                                Update
-                            </button>
+                    <div class="row">
+                        <!-- Left column - profile card -->
+                        <div class="col-md-5">
+                            <div th:object="${user}" class="card">
+                                <img th:with="imagePath=${user.getImageFilename() != null && !user.imageFilename.isEmpty() ? user.getImageFilename() : 'placeholder.png'}"
+                                     th:src="@{/images/profile/{filename}(filename=${imagePath})}"
+                                     th:alt="${name}"
+                                     th:if="${user.getImageFilename() != null}" class="card-img-top" alt="...">
+                                <div class="card-body">
+                                    <h5 class="card-title" th:text="${user.name != null && !user.name.isEmpty() ? user.name : #strings.substringBefore(user.getUsername(), '@')}"></h5>
+                                    <p th:text="${user.getBio()}" class="card-text"></p>
+                                    <button type="button" class="btn btn-sm btn-primary"
+                                            data-bs-toggle="modal"
+                                            th:attr="data-bs-target='#' + 'editModal' + ${user.id}">
+                                        Update
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right column - latest posts -->
+                        <div class="col-md-7">
+                            <h5 class="text-emerald mb-3">Latest Posts</h5>
+                            <div th:if="${!latestPosts.isEmpty()}">
+                                <div th:each="latestPost : ${latestPosts}" class="card shadow-sm border-emerald mb-3">
+                                    <div class="card-body">
+                                        <p class="card-text fs-5 text-emerald" th:text="${latestPost.content}"></p>
+                                        <img th:if="${latestPost.imageFilename != null and !latestPost.imageFilename.isEmpty()}"
+                                             th:src="@{/images/post/{filename}(filename=${latestPost.imageFilename})}"
+                                             class="img-fluid rounded mb-3" alt="Post image"/>
+                                        <small class="text-muted" th:text="${latestPost.createdAt}"></small>
+                                    </div>
+                                </div>
+                            </div>
+                            <p th:if="${latestPosts.isEmpty()}" class="text-muted">No posts yet.</p>
                         </div>
                     </div>
 

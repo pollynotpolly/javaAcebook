@@ -2,6 +2,7 @@ package com.makersacademy.acebook.controller;
 
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -19,12 +20,17 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @RestController
 public class UsersController {
     @Autowired
     UserRepository userRepository;
+
+    @Autowired
+    PostRepository postRepository;
 
     @GetMapping("/users/after-login")
     public RedirectView afterLogin() {
@@ -53,6 +59,15 @@ public class UsersController {
                 user.setImageFilename("placeholder.png");
             }
         }
+
+
+        List<Post> posts = postRepository.findAllByOrderByCreatedAtDesc();
+        List<Post> latestPosts = posts.stream()
+                .filter(p -> p.getUser() != null && p.getUser().getUsername().equals(user.getUsername()))
+                .limit(3)
+                .collect(Collectors.toList());
+
+        modelAndView.addObject("latestPosts", latestPosts);
 
         modelAndView.addObject("user", user);
         return modelAndView;
