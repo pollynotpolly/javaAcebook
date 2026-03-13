@@ -38,7 +38,7 @@ public class PostInOrderTest {
         String email = faker.name().username() + "@email.com";
 
         // Sign up
-        driver.get("http://localhost:8080/");
+        driver.get("http://localhost:8080/posts");
         driver.findElement(By.linkText("Sign up")).click();
         driver.findElement(By.name("email")).sendKeys(email);
         driver.findElement(By.name("password")).sendKeys("P@55qw0rd");
@@ -46,7 +46,7 @@ public class PostInOrderTest {
 
 // Create first post
         driver.findElement(By.name("content")).sendKeys("First post");
-        driver.findElement(By.cssSelector("input[value='Submit']")).click();
+        driver.findElement(By.cssSelector("input[value='Post']")).click();
 
 // Wait for page to reload after first post
         new WebDriverWait(driver, Duration.ofSeconds(5))
@@ -54,14 +54,14 @@ public class PostInOrderTest {
 
 // Create second post - re-query the content field
         driver.findElement(By.name("content")).sendKeys("Second post");
-        driver.findElement(By.cssSelector("input[value='Submit']")).click();
+        driver.findElement(By.cssSelector("input[value='Post']")).click();
 
 // Wait for page to reload after second post
         new WebDriverWait(driver, Duration.ofSeconds(5))
-                .until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("ul li")));
+                .until(ExpectedConditions.presenceOfElementLocated(By.cssSelector(".card-body p")));
 
 // Re-query after page reload
-        List<WebElement> posts = driver.findElements(By.cssSelector("ul li"));
+        List<WebElement> posts = driver.findElements(By.cssSelector(".card-body p"));
 
         assertTrue(posts.get(0).getText().contains("Second post"));
         assertTrue(posts.get(1).getText().contains("First post"));
