@@ -58,8 +58,9 @@
                     <div class="d-flex gap-2 align-items-center flex-wrap">
                         <!-- Update (only for own posts) -->
                             <th:block th:if="${post.user != null and post.user.username == #authentication.principal.attributes['email']}">
-                            <button type="button" class="btn btn-sm btn-secondary"
+                            <button type="button" class="btn btn-sm btn-secondary updateButton"
                                     data-bs-toggle="modal"
+                                    id="updateButton"
                                     th:attr="data-bs-target='#' + 'editModal' + ${post.id}">
                                 Update
                             </button>

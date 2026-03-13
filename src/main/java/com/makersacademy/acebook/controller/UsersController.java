@@ -38,7 +38,7 @@ public class UsersController {
                 .findUserByUsername(username)
                 .orElseGet(() -> userRepository.save(new User(username)));
 
-        return new RedirectView("/profile");
+        return new RedirectView("/posts");
     }
 
     @GetMapping("/profile")

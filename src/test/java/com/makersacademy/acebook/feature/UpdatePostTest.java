@@ -10,6 +10,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.JavascriptExecutor;
 
 import java.time.Duration;
 import java.util.List;
@@ -39,7 +40,7 @@ public class UpdatePostTest {
         String password = "P@55qw0rd";
 
         // Sign up
-        driver.get("http://localhost:8080/");
+        driver.get("http://localhost:8080/posts");
         driver.findElement(By.linkText("Sign up")).click();
         driver.findElement(By.name("email")).sendKeys(email);
         driver.findElement(By.name("password")).sendKeys(password);
@@ -47,23 +48,34 @@ public class UpdatePostTest {
 
         // Create a post
         driver.findElement(By.name("content")).sendKeys("My test post");
-        driver.findElement(By.cssSelector("input[value='Submit']")).click();
+        driver.findElement(By.cssSelector("input[value='Post']")).click();
 
         // Verify post is visible
         String postContent = driver.findElement(By.xpath("//*[contains(text(), 'My test post')]")).getText();
         assertTrue(postContent.contains("My test post"));
 
-        driver.findElement(By.linkText("Update Post")).click();
+        WebElement updateButton = driver.findElement(By.xpath("//*[contains(text(), 'My test post')]/ancestor::div[contains(@class,'card-body')]//button[contains(@id,'updateButton')]"));
+
+// Scroll into view first
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", updateButton);
+
+        new WebDriverWait(driver, Duration.ofSeconds(5))
+                .until(ExpectedConditions.elementToBeClickable(updateButton));
+        updateButton.click();
+
+        new WebDriverWait(driver, Duration.ofSeconds(5))
+                .until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".modal.show")));
+
+        WebElement modal = driver.findElement(By.cssSelector(".modal.show"));
+        WebElement contentField = modal.findElement(By.name("content"));
+        contentField.clear();
+        contentField.sendKeys("My test post is better than before");
+
+        modal.findElement(By.cssSelector("button[type='submit']")).click();
 
         // wait
         new WebDriverWait(driver, Duration.ofSeconds(5))
                 .until(ExpectedConditions.presenceOfElementLocated(By.name("content")));
-
-        // edit page - fill form
-        WebElement contentField = driver.findElement(By.name("content"));
-        contentField.clear();
-        contentField.sendKeys("My test post is better than before");
-        driver.findElement(By.cssSelector("input[value='Update Post']")).click();
 
         // Re-query the page after reload
         String updatedContent = driver
