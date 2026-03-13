@@ -3,14 +3,14 @@
       xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
 <head lang="en">
     <meta charset="UTF-8"/>
-    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="/css/main.css" />
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
     <title>Emerald Network</title>
 
 </head>
 <body>
 
-    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+    <nav th:replace="fragments/navbar :: navbar"></nav>
     <!--
     <div sec:authorize="isAuthenticated()" id="greeting">
         Signed in as <span sec:authentication="principal.attributes['email']"></span>
